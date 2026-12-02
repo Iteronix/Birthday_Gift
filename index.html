@@ -186,20 +186,27 @@
           <p>Keep this little melody close, even after the candles fade.</p>
         </div>
         <div class="music-card">
-          <div class="music-icon" id="music-disc" aria-hidden="true"><span>♫</span></div>
+          <button class="music-icon music-toggle" id="music-disc" type="button" aria-label="Play Chitthi Bhitra" aria-pressed="false">
+            <span id="music-toggle-icon" aria-hidden="true">▶</span>
+          </button>
           <div class="music-details">
             <p class="music-caption">A LITTLE SONG, JUST FOR YOU</p>
             <p class="music-track">Chitthi Bhitra</p>
             <p class="music-artist">Sajjan Raj Vaidya</p>
+            <div class="music-equalizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
           </div>
-          <iframe
+          <audio
             id="birthday-music"
-            src="https://www.youtube-nocookie.com/embed/GrlAInfP990?enablejsapi=1&amp;playsinline=1&amp;autoplay=1"
-            title="Chitthi Bhitra by Sajjan Raj Vaidya"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+            class="music-audio"
+            preload="metadata"
+            aria-hidden="true"
+          >
+            <source src="Y2Mate.is%20-%20Sajjan%20Raj%20Vaidya%20-%20Chitthi%20Bhitra%20Official%20Release.mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+          <p class="music-dedication">Some feelings are difficult to express in words, so I chose a song to say a little of what my heart wants to tell you.<br><br>Maybe this song can't explain everything, but I hope it makes you feel a little of the love and care I have for you.<br><br>Close your eyes, listen, and let this little moment be yours. ❤️</p>
           <audio id="party-horn" preload="auto" aria-hidden="true" hidden>
             <source src="party-horn.mp3" type="audio/mpeg">
           </audio>
