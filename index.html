@@ -193,13 +193,18 @@
             <p class="music-track">Chitthi Bhitra</p>
             <p class="music-artist">Sajjan Raj Vaidya</p>
           </div>
-          <audio id="birthday-music" controls autoplay preload="auto" aria-label="Chitthi Bhitra by Sajjan Raj Vaidya">
-            <source src="chitthi-bhitra.mp3" type="audio/mpeg">
-          </audio>
+          <iframe
+            id="birthday-music"
+            src="https://www.youtube-nocookie.com/embed/GrlAInfP990?enablejsapi=1&amp;playsinline=1&amp;origin=https%3A%2F%2Fiteronix.github.io"
+            title="Chitthi Bhitra by Sajjan Raj Vaidya"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
           <audio id="party-horn" preload="auto" aria-hidden="true" hidden>
             <source src="party-horn.mp3" type="audio/mpeg">
           </audio>
-          <p class="music-status" id="music-status" aria-live="polite">Trying to start the music...</p>
+          <p class="music-status" id="music-status" aria-live="polite">Press play in the player to listen to the song.</p>
         </div>
       </section>
     </footer>

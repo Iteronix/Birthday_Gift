@@ -167,7 +167,7 @@ button { font: inherit; }
 .music-caption { margin-bottom: .35rem !important; color: #e7a7bd; font-size: .64rem; font-weight: 700; letter-spacing: .16em; }
 .music-track { color: #fff5f8; font-family: var(--serif); font-size: clamp(1.25rem, 3vw, 1.55rem); line-height: 1.2; }
 .music-artist { margin-top: .35rem !important; color: #cbb8c8; font-size: .88rem; letter-spacing: .03em; }
-.music-card audio:not([hidden]) { grid-column: 1 / -1; width: 100%; margin-top: .1rem; padding-top: 1rem; border-top: 1px solid #ffffff17; accent-color: var(--pink); color-scheme: dark; }
+.music-card iframe { grid-column: 1 / -1; width: 100%; aspect-ratio: 16 / 9; margin-top: .1rem; border: 0; border-top: 1px solid #ffffff17; border-radius: .75rem; background: #171520; }
 .music-status { grid-column: 1 / -1; display: flex; min-height: 1.4em; justify-content: center; align-items: center; gap: .5rem; margin: -.25rem 0 0; color: #d8c7d4; font-size: .78rem; letter-spacing: .025em; }
 .music-status::before { width: .42rem; height: .42rem; flex: 0 0 auto; border-radius: 50%; background: #e98da7; box-shadow: 0 0 10px #e98da799; content: ""; }
 .letter-card { position: relative; width: min(100%, 47rem); margin: 0 auto; padding: clamp(1.5rem, 6vw, 3.3rem); border: 1px solid #594354; border-radius: 1.15rem; background: linear-gradient(135deg, #24202c, #2e2534); box-shadow: 0 18px 50px #09070e55; text-align: center; }

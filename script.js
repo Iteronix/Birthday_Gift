@@ -1,7 +1,6 @@
 // Small interactions for the birthday surprise.
 const opening = document.getElementById("opening");
 const openSurpriseButton = document.getElementById("open-surprise");
-const birthdayMusic = document.getElementById("birthday-music");
 const partyHorn = document.getElementById("party-horn");
 const musicStatus = document.getElementById("music-status");
 const musicDisc = document.getElementById("music-disc");
@@ -16,42 +15,34 @@ const cakeDisplay = document.getElementById("cake-display");
 const cakeSurprise = document.getElementById("cake-surprise");
 const lastArrivingTulip = document.querySelector(".arriving-tulip:last-child");
 let isBlowingCandles = false;
-let musicAutoplayBlocked = false;
+let birthdayMusicPlayer = null;
+let isBirthdayMusicPlaying = false;
 let resumeMusicAfterHorn = false;
 
-function startBirthdayMusic() {
-  if (!birthdayMusic.paused) return;
-
-  birthdayMusic.play().then(() => {
-    musicAutoplayBlocked = false;
-    musicStatus.textContent = "Now playing.";
-  }).catch((error) => {
-    if (error.name === "NotAllowedError") {
-      musicAutoplayBlocked = true;
-      musicStatus.textContent = "Tap Open Your Surprise or Play to start the music.";
-      return;
+window.onYouTubeIframeAPIReady = () => {
+  birthdayMusicPlayer = new YT.Player("birthday-music", {
+    events: {
+      onStateChange(event) {
+        isBirthdayMusicPlaying = event.data === YT.PlayerState.PLAYING;
+        musicDisc.classList.toggle("is-playing", isBirthdayMusicPlaying);
+        musicStatus.textContent = isBirthdayMusicPlaying
+          ? "Now playing."
+          : "Press play in the player to listen to the song.";
+      },
+      onError() {
+        musicStatus.textContent = "The song player could not be loaded. Check your connection and try again.";
+      }
     }
-
-    musicStatus.textContent = "The music could not be played. Try the player controls.";
   });
-}
+};
 
-birthdayMusic.addEventListener("error", () => {
-  musicStatus.textContent = "The music file could not be loaded. Check that the audio file is in the audio folder.";
-});
-
-birthdayMusic.addEventListener("playing", () => {
-  musicDisc.classList.add("is-playing");
-  musicStatus.textContent = "Now playing.";
-});
-
-birthdayMusic.addEventListener("pause", () => {
-  musicDisc.classList.remove("is-playing");
-});
+const youtubeApiScript = document.createElement("script");
+youtubeApiScript.src = "https://www.youtube.com/iframe_api";
+document.head.append(youtubeApiScript);
 
 function playPartyHorn() {
-  resumeMusicAfterHorn = !birthdayMusic.paused;
-  birthdayMusic.pause();
+  resumeMusicAfterHorn = isBirthdayMusicPlaying;
+  if (resumeMusicAfterHorn) birthdayMusicPlayer.pauseVideo();
   partyHorn.currentTime = 0;
 
   partyHorn.play().catch((error) => {
@@ -60,7 +51,7 @@ function playPartyHorn() {
     musicStatus.textContent = error.name === "NotAllowedError"
       ? "Party horn playback was blocked."
       : "The party horn could not be played.";
-    if (shouldResumeMusic) startBirthdayMusic();
+    if (shouldResumeMusic) birthdayMusicPlayer.playVideo();
   });
 }
 
@@ -68,14 +59,12 @@ partyHorn.addEventListener("ended", () => {
   const shouldResumeMusic = resumeMusicAfterHorn;
   resumeMusicAfterHorn = false;
   musicStatus.textContent = "The party horn has finished.";
-  if (shouldResumeMusic) startBirthdayMusic();
+  if (shouldResumeMusic) birthdayMusicPlayer.playVideo();
 });
 
 partyHorn.addEventListener("error", () => {
   musicStatus.textContent = "The party horn file could not be loaded.";
 });
-
-startBirthdayMusic();
 
 lastArrivingTulip.addEventListener("animationend", () => {
   opening.classList.add("is-assembled");
@@ -83,7 +72,6 @@ lastArrivingTulip.addEventListener("animationend", () => {
 }, { once: true });
 
 openSurpriseButton.addEventListener("click", () => {
-  if (musicAutoplayBlocked) startBirthdayMusic();
   opening.classList.add("is-blooming");
   opening.classList.add("is-leaving");
   window.setTimeout(() => {
