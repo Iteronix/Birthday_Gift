@@ -18,16 +18,40 @@ let isBlowingCandles = false;
 let birthdayMusicPlayer = null;
 let isBirthdayMusicPlaying = false;
 let resumeMusicAfterHorn = false;
+let userRequestedSound = false;
+let mutedAutoplayAttempted = false;
 
 window.onYouTubeIframeAPIReady = () => {
   birthdayMusicPlayer = new YT.Player("birthday-music", {
     events: {
+      onReady(event) {
+        birthdayMusicPlayer = event.target;
+        if (userRequestedSound) {
+          birthdayMusicPlayer.unMute();
+          birthdayMusicPlayer.setVolume(100);
+        }
+        birthdayMusicPlayer.playVideo();
+      },
       onStateChange(event) {
         isBirthdayMusicPlaying = event.data === YT.PlayerState.PLAYING;
         musicDisc.classList.toggle("is-playing", isBirthdayMusicPlaying);
         musicStatus.textContent = isBirthdayMusicPlaying
-          ? "Now playing."
-          : "Press play in the player to listen to the song.";
+          ? birthdayMusicPlayer.isMuted()
+            ? "The song is playing quietly. Open your surprise to turn on sound."
+            : "Now playing."
+          : "Trying to start the song automatically...";
+      },
+      onAutoplayBlocked() {
+        if (userRequestedSound) {
+          musicStatus.textContent = "Your browser blocked autoplay. Press Play in the player to hear the song.";
+          return;
+        }
+        if (mutedAutoplayAttempted) return;
+
+        mutedAutoplayAttempted = true;
+        birthdayMusicPlayer.mute();
+        birthdayMusicPlayer.playVideo();
+        musicStatus.textContent = "Starting the song quietly. Open your surprise to turn on sound.";
       },
       onError() {
         musicStatus.textContent = "The song player could not be loaded. Check your connection and try again.";
@@ -72,6 +96,13 @@ lastArrivingTulip.addEventListener("animationend", () => {
 }, { once: true });
 
 openSurpriseButton.addEventListener("click", () => {
+  userRequestedSound = true;
+  if (birthdayMusicPlayer) {
+    birthdayMusicPlayer.unMute();
+    birthdayMusicPlayer.setVolume(100);
+    birthdayMusicPlayer.playVideo();
+    musicStatus.textContent = "Now playing.";
+  }
   opening.classList.add("is-blooming");
   opening.classList.add("is-leaving");
   window.setTimeout(() => {
